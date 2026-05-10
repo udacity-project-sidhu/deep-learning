@@ -11,3 +11,5 @@ __pycache__/
 
 # Dev-only helpers (not part of submission)
 _build_report_pdf.py
+_extract_figures.py
+_extract_outputs.py
