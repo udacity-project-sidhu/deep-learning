@@ -13,3 +13,6 @@ __pycache__/
 _build_report_pdf.py
 _extract_figures.py
 _extract_outputs.py
+
+# Submission artifact
+*.zip
