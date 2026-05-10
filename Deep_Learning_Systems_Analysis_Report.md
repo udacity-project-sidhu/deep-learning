@@ -10,6 +10,8 @@
 
 This project investigates a supervised image-classification problem on the Fashion-MNIST dataset using a Convolutional Neural Network (CNN) implemented in PyTorch. A small two-block CNN baseline is compared against an otherwise-identical model that adds Dropout regularization (p = 0.3), holding all other variables constant. The goal is not to maximize accuracy but to study how a single regularization change affects training dynamics, generalization, and per-class behavior on a balanced 10-class image dataset.
 
+**Why this matters.** Image classification is the workhorse task that powers product tagging in e-commerce, content moderation on social platforms, automated visual inspection in manufacturing, and triage in medical imaging. Decisions made early in the modeling pipeline — such as whether to add a regularizer — can produce models with the same headline accuracy but very different *per-class* behavior, which directly affects which users or products the system fails on. A small, controlled experiment like this one is the right setting to study that effect, because the dataset is clean enough that the consequences of the change can be attributed cleanly to the change itself rather than to noise.
+
 ## 2. Dataset and Task Description
 
 The Fashion-MNIST dataset is a public benchmark released by Zalando Research as a drop-in replacement for the original MNIST dataset of handwritten digits [1]. It contains 70,000 grayscale 28 × 28 images of clothing items partitioned into 60,000 training and 10,000 test examples across 10 balanced classes (T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot). The dataset is real (curated from Zalando product photographs), is not synthetic or AI-generated, has not been reused from any prior capstone project, and is appropriate for academic use.
@@ -72,6 +74,8 @@ Dropout gave the largest single-class improvement on **Coat (+9.4 points)**, the
 ![Misclassified examples from the experimental model](report_figures/misclassified.png)
 
 *Figure 4. Eight randomly-sampled test misclassifications. Most are visually plausible confusions within the upper-body garment cluster.*
+
+**In plain language.** The two models score almost the same overall (about 90 % correct on the test set). The difference shows up when you ask *which* items each model gets right. The plain model overfits a little — it is already memorizing training quirks by the last epoch. The dropout model is more cautious; it stops memorizing, but it also gets slightly fewer Shirt and Pullover examples right and many more Coat examples right. Same headline number, different behavior — which is exactly the kind of trade-off practitioners need to look at before shipping a model.
 
 ## 6. Limitations and Risks
 
