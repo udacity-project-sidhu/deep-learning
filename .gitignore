@@ -8,3 +8,6 @@ data/
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# Dev-only helpers (not part of submission)
+_build_report_pdf.py
