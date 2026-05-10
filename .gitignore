@@ -1,0 +1,10 @@
+# Virtualenv
+.venv/
+
+# Dataset (auto-downloaded by torchvision)
+data/
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
